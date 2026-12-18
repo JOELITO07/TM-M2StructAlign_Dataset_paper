@@ -1,7 +1,7 @@
 % DATA IN BRIEF - Data Article manuscript
 % Prepared from Data Article Template V.18 (April 2024)
 % Compile with pdfLaTeX, XeLaTeX, or LuaLaTeX.
-% Working branch: data-in-brief-dataset-manuscript
+% Revised working copy for manuscript DIB-D-26-03030
 
 \documentclass[a4paper,12pt]{article}
 \usepackage{graphicx}
@@ -18,7 +18,7 @@
 
 \usepackage{array}
 \usepackage{xltabular}
-\usepackage{url}
+\usepackage{xurl}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
@@ -48,299 +48,197 @@
 	\renewcommand{\linenumberfont}{\normalfont\scriptsize}
 	\linenumbers
 	
-	\section*{ARTICLE INFORMATION}
 	
-	\subsection*{Article title}
-	A Curated Dataset of Human GPCR Sequences, AlphaFold-Predicted Structures, Transmembrane Topologies, and Reference Alignments for Structural Bioinformatics
-	
-	\subsection*{Authors}
-	Joel Cede\~no-Mu\~noz$^{1}$, Cristian Zambrano-Vega$^{2*}$, Antonio J. Nebro$^{3,4}$
-	
-	\subsection*{Affiliations}
-	$^{1}$ Faculty of Animal and Biology Sciences, State Technical University of Quevedo, Av. Quito km 1.5 v\'ia a Santo Domingo, Quevedo 120503, Los R\'ios, Ecuador.
-	
-	$^{2}$ Faculty of Computer Science, State Technical University of Quevedo, Av. Quito km 1.5 v\'ia a Santo Domingo, Quevedo 120503, Los R\'ios, Ecuador.
-	
-	$^{3}$ ITIS Software, Ada Byron Research Building, University of M\'alaga, M\'alaga 29071, Andalusia, Spain.
-	
-	$^{4}$ Department of Computer Languages and Computer Science, University of M\'alaga, M\'alaga 29071, Andalusia, Spain.
-	
-	\subsection*{Corresponding author's email address and Twitter handle}
-	* Corresponding author: Cristian Zambrano-Vega, \href{mailto:czambrano@uteq.edu.ec}{czambrano@uteq.edu.ec}.
-	
-	\subsection*{Keywords}
-	G protein-coupled receptors; AlphaFold2; structural bioinformatics; transmembrane proteins; benchmarking; reproducibility; multiple sequence alignment
-	
-	\subsection*{Abstract}
-	This data article describes a curated and versioned benchmark resource for sequence- and structure-aware analysis of human G protein-coupled receptors (GPCRs). The collection contains 284 full-length human GPCR sequences organized into nine biologically defined classes or class-A subclasses, together with seven deterministic 19-protein subsets comprising 133 sequence instances for standardized structure-alignment workflows. Sequence records obtained from GPCRdb are accompanied by transmembrane-topology annotations, GPCRdb reference alignments, and dataset-level metadata. Structure-associated resources include AlphaFold Protein Structure Database models in PDB format (with a small number of experimentally determined replacements for receptors whose AlphaFold models were unavailable at acquisition time), Predicted Aligned Error (PAE) matrices in JSON format, C$\alpha$ residue-distance matrices, residue-index maps, and auxiliary PAE-derived confidence-weight matrices. The repository also stores precomputed multiple-sequence and multiple-structure alignment outputs, execution artifacts, baseline tables, and Python and shell scripts used for acquisition, transformation, metric preparation, and workflow execution. A consistent dataset naming scheme links sequences, structures, derived matrices, reference alignments, and software outputs. The resource supports reproducible benchmarking of transmembrane-protein alignment methods, independent reanalysis of GPCR residue correspondences, and development of alternative structure-aware scoring or benchmark protocols. The public repository and exact source commit defining the version described in this article are reported in the Specifications Table.
-	
-	\section*{SPECIFICATIONS TABLE}
-	
-	\begin{longtable}{|p{4cm}|p{11cm}|}
-		\hline
-		\textbf{Subject} & Bioinformatics \\ \hline
-		\textbf{Specific subject area} & Structural bioinformatics and sequence/structure benchmarking of human G protein-coupled receptors. \\ \hline
-		\textbf{Type of data} & Raw and curated protein-sequence data (FASTA); topology annotations (three-line text and GFF3); predicted protein structures (PDB); AlphaFold PAE data (JSON); processed residue-distance, residue-index and confidence-weight matrices (CSV); reference and precomputed alignments (FASTA/MSF); execution logs and result tables (CSV/TSV/text); Python and shell scripts. \\ \hline
-		\textbf{Data collection} & Human GPCR sequences were queried from the GPCRdb REST service using fixed family/subfamily identifiers. AlphaFold database model-v6 PDB files and PAE JSON files were retrieved using UniProt accessions. Two receptors without an AlphaFold model at acquisition time were replaced with experimentally determined RCSB PDB structures (see Section 4). C$\alpha$ coordinates were parsed with Biopython to generate residue-distance matrices and index maps. PAE matrices were transformed into confidence weights. Reference alignments and tool outputs were stored by dataset and method. \\ \hline
-		\textbf{Data source location} & Public biological data were acquired from GPCRdb, the AlphaFold Protein Structure Database and the RCSB Protein Data Bank. Dataset curation and derived-data generation were performed at the State Technical University of Quevedo, Quevedo, Ecuador, with methodological collaboration from the University of M\'alaga, M\'alaga, Spain. \\ \hline
-		\textbf{Data accessibility} &
-		Repository name: Zenodo. \newline
-		Data identification number:
-		\url{https://doi.org/10.5281/zenodo.23243974}. \newline
-		Dataset version: 1.0.0. \newline
-		Direct URL to data:
-		\url{https://doi.org/10.5281/zenodo.23243974}. \newline
-		GitHub source repository:
-		\url{https://github.com/TM-M2StructAlign/Dataset_Structural_GPCRs}. \newline
-		Source snapshot: Git commit
-		\texttt{75287f1da907248aa29b8fb5adf17a4c63891797}. \newline
-		The dataset described in this article is archived in Zenodo
-		\cite{zambrano2026gpcrdataset}.
-		\\ \hline
-		\textbf{Related research article} & J. Cede\~no-Mu\~noz, C. Zambrano-Vega, A.J. Nebro, \textit{TM-M2StructAlign: A Multiobjective Tool for Structure-Guided Multiple Sequence Alignment of G Protein-Coupled Receptors Using AlphaFold2-Derived Constraints}, manuscript under review (2026) \cite{cedeno2026structalign}. \\ \hline
-	\end{longtable}
-	\setcounter{table}{0}
-	
-	\section*{VALUE OF THE DATA}
-	\begin{itemize}
-		\item The dataset links full-length human GPCR sequences to topology annotations, AlphaFold structures, PAE information, residue-distance matrices, reference alignments and precomputed alignment outputs under a common identifier scheme.
-		
-		\item The nine full GPCR groups span class-A aminergic, peptide, protein and lipid-related subclasses as well as classes B1, B2, C, F and T2, providing groups with different sequence counts and length distributions while retaining a common seven-transmembrane context.
-		
-		\item The seven deterministic 19-protein subsets provide fixed-size inputs for structural workflows; the selected identifiers are stored explicitly, so the subsets can be reproduced without resampling.
-		
-		\item The AlphaFold PAE matrices, C$\alpha$ distance matrices, residue-index maps and PAE-derived weights can be reused independently of the alignment outputs, e.g.\ for alternative structure-aware objectives or confidence-aware scoring.
-		
-		\item The archived precomputed alignments, execution artifacts and workflow scripts support independent benchmarking, recomputation of derived quantities and audit of the data-preparation steps.
-	\end{itemize}
-	
-	\section*{BACKGROUND}
-	G protein-coupled receptors (GPCRs) form a structurally related family of membrane receptors characterized by a conserved transmembrane helical architecture despite substantial sequence diversity. Structure-based analysis can therefore complement conventional sequence-only alignment when residue correspondence is difficult to infer from sequence identity alone \cite{cvicek2016gross}. GPCRdb provides curated receptor classifications, sequences and alignment resources \cite{pandyszekeres2023gpcrdb}, whereas AlphaFold and the AlphaFold Protein Structure Database provide broad access to predicted three-dimensional protein structures and confidence information \cite{jumper2021alphafold,varadi2024afdb}.
-	
-	The present dataset was assembled to make the inputs, structural derivatives, reference alignments and software outputs used in a structure-aware GPCR alignment study directly reusable. It accompanies the related manuscript \cite{cedeno2026structalign} and extends the data resources used in the earlier topology-aware TMP-M2Align work \cite{cedeno2025tmpm2align}. This article documents the dataset itself, its provenance, file organization and generation procedures; it does not report comparative conclusions about alignment methods.
-	
-	\section*{DATA DESCRIPTION}
-	
-	\subsection*{Dataset composition}
-	The full collection contains 284 human GPCR sequences divided into nine groups. The group labels used throughout the repository are shown in Table~\ref{tab:composition}. Sequence counts and minimum/maximum sequence lengths are taken from \texttt{GPCRdb/sequences/dataset\_summary.csv}.
-	
-	\begin{longtable}{p{3.0cm}p{5.1cm}rrr}
-		\caption{Composition of the full human GPCR sequence collection.}\label{tab:composition}\\
-		\toprule
-		\textbf{Repository dataset} & \textbf{GPCR group} & \textbf{N} & \textbf{Min. aa} & \textbf{Max. aa}\\
-		\midrule
-		\endfirsthead
-		\toprule
-		\textbf{Repository dataset} & \textbf{GPCR group} & \textbf{N} & \textbf{Min. aa} & \textbf{Max. aa}\\
-		\midrule
-		\endhead
-		\texttt{classA\_001} & Class A aminergic (A$\alpha$) & 36 & 339 & 590\\
-		\texttt{classA\_002} & Class A peptide (A$\beta$) & 76 & 290 & 757\\
-		\texttt{classA\_003} & Class A protein (A$\gamma$) & 30 & 333 & 764\\
-		\texttt{classA\_004} & Class A lipid-related (A$\delta$) & 36 & 300 & 488\\
-		\texttt{classB1} & Class B1 (Secretin) & 15 & 411 & 593\\
-		\texttt{classB2} & Class B2 (Adhesion) & 33 & 457 & 6306\\
-		\texttt{classC} & Class C (Glutamate) & 22 & 345 & 2367\\
-		\texttt{classF} & Class F (Frizzled) & 11 & 537 & 787\\
-		\texttt{classT2} & Class T2 (Taste 2) & 25 & 291 & 338\\
-		\midrule
-		\textbf{Total} & & \textbf{284} & &\\
-		\bottomrule
-	\end{longtable}
-	
-	Seven reduced datasets contain exactly 19 proteins each: \texttt{classA\_001\_19}, \texttt{classA\_002\_19}, \texttt{classA\_003\_19}, \texttt{classA\_004\_19}, \texttt{classB2\_19}, \texttt{classC\_19}, and \texttt{classT2\_19}. Together they comprise 133 sequence instances. The exact receptor identifiers are stored in \texttt{GPCRdb/List19Proteins.txt}. Class B1 and class F contain 15 and 11 proteins, respectively, so separate 19-protein variants are not required. The reduced datasets are subsets of the corresponding full datasets and are not independent biological cohorts.
-	
-	\subsection*{Repository organization}
-	Table~\ref{tab:files} maps the current repository directories to their contents. Dataset names are reused across folders so that, for example, \texttt{classA\_002} identifies the corresponding FASTA sequences, topology data, AlphaFold structures, matrices, reference alignments and precomputed outputs.
-	
-	\begin{xltabular}{\textwidth}{
-			@{}
-			>{\raggedright\arraybackslash}p{0.35\textwidth}
-			Y
-			@{}}
-		\caption{Principal files and directories in the public data repository.}
-		\label{tab:files}\\
-		
-		\toprule
-		\textbf{Path} & \textbf{Contents}\\
-		\midrule
-		\endfirsthead
-		
-		\multicolumn{2}{c}{%
-			\tablename\ \thetable\ -- continued from previous page
-		}\\
-		\toprule
-		\textbf{Path} & \textbf{Contents}\\
-		\midrule
-		\endhead
-		
-		\midrule
-		\multicolumn{2}{r}{Continued on next page}\\
-		\endfoot
-		
-		\bottomrule
-		\endlastfoot
-		
-		\path{GPCRdb/List19Proteins.txt} &
-		Explicit receptor identifiers used in the seven reduced 19-protein subsets.\\
-		
-		\path{GPCRdb/sequences/dataset_summary.csv} &
-		Dataset-level counts and minimum/maximum sequence lengths.\\
-		
-		\path{GPCRdb/sequences/fasta/} &
-		Full-length protein sequences in FASTA format for full and reduced datasets.\\
-		
-		\path{GPCRdb/sequences/gff3/} &
-		Sequence-feature annotations stored in GFF3 format.\\
-		
-		\path{GPCRdb/sequences/tmregions/} &
-		DeepTMHMM-derived topology files in three-line format; each record contains an
-		identifier, amino-acid sequence and per-residue topology-state string.\\
-		
-		\path{GPCRdb/alphafold_pdb/} &
-		AlphaFold Protein Structure Database coordinate models in PDB format, plus
-		experimental replacements for receptors whose AlphaFold models were
-		unavailable at acquisition time (see Section~4).\\
-		
-		\path{GPCRdb/alphafold_json/} &
-		AlphaFold PAE records in JSON format, including
-		\path{predicted_aligned_error} matrices.\\
-		
-		\path{GPCRdb/distances/} &
-		Per-protein C$\alpha$ distance matrices (\path{*_D.csv}) and
-		residue-index mappings (\path{*_idx.csv}), organized by dataset.\\
-		
-		\path{GPCRdb/weights/} &
-		Auxiliary PAE-derived confidence-weight matrices (\path{*_W.csv}) retained
-		for reproducible confidence-aware analyses and alternative scoring workflows;
-		they are not consumed by the current TM-M2StructAlign structural objective.\\
-		
-		\path{GPCRdb/reference_alignments/} &
-		GPCRdb-derived reference multiple alignments in FASTA and MSF-compatible
-		representations, including reduced subsets.\\
-		
-		\path{GPCRdb/precomputed/} &
-		Per-dataset precomputed alignments and tabular baseline summaries.
-		The global \path{baselines.csv} records dataset, method, objective fields,
-		alignment path, status and message.\\
-		
-		\path{Tests/caretta/} &
-		Caretta execution artifacts and dataset-level outputs.\\
-		
-		\path{Tests/foldmason/} &
-		FoldMason execution artifacts and dataset-level outputs.\\
-		
-		\path{Tests/mtmalign/} &
-		mTM-align execution artifacts and dataset-level outputs.\\
-		
-		\path{Tests/mustang/} &
-		MUSTANG execution artifacts and dataset-level outputs.\\
-		
-		\path{Tests/tm_m2strucalign/} &
-		Archived outputs from TM-M2StructAlign experimental runs used in
-		downstream data preparation.\\
-		
-		\path{Tests/usalign/} &
-		US-align execution artifacts and dataset-level outputs.\\
-		
-		\path{scripts/} &
-		Python and shell scripts for sequence/structure acquisition, matrix
-		generation, subset construction, format conversion, metric preparation
-		and aligner execution.\\
-		
-		\path{scripts/versions.csv} &
-		Software versions, execution dates and binary/source checksums for locally
-		installed aligners (when available).\\
-		
-	\end{xltabular}
-	
-	\subsection*{Structural and confidence-derived files}
-	For each available structure, \texttt{*\_D.csv} stores a square residue-by-residue C$\alpha$ Euclidean distance matrix. The associated \texttt{*\_idx.csv} file maps each matrix row/column to the residue sequence number read from the PDB file. The distance-generation script clips values above 50~\AA{} to 50~\AA{} in the stored matrix. PAE JSON files contain AlphaFold predicted aligned error values, and \texttt{*\_W.csv} files store the corresponding exponentially transformed confidence weights described below. These weight matrices are released as auxiliary derived data for reuse and are distinct from the distance-based structural lDDT objective used by the current TM-M2StructAlign implementation.
-	
-	\subsection*{Reference and precomputed alignments}
-	Reference alignments are retained in \texttt{GPCRdb/reference\_alignments/} and are named using the same dataset identifiers as the sequence files. The \texttt{GPCRdb/precomputed/} directory stores method-specific FASTA alignments and baseline tables. Archived outputs include sequence-based and structure-based methods, such as ClustalW, Kalign, MAFFT, MUSCLE5, T-Coffee, TM-Aligner, Caretta, FoldMason, mTM-align, MUSTANG and US-align, depending on dataset availability. The presence of an archived output does not imply that it was included in every comparison in the related research article. The \texttt{status} and \texttt{message} fields in baseline tables should be consulted when reusing automated outputs.
-	
-	\section*{EXPERIMENTAL DESIGN, MATERIALS AND METHODS}
-	
-	\subsection*{1. Definition of GPCR groups and sequence acquisition}
-	The primary sequence collection was restricted to \textit{Homo sapiens}. The script \texttt{scripts/downloadsequences.py} queries the GPCRdb REST endpoint \url{https://gpcrdb.org/services/proteinfamily/proteins} using the class/subclass slugs \texttt{001\_001}, \texttt{001\_002}, \texttt{001\_003}, \texttt{001\_004}, \texttt{002}, \texttt{003}, \texttt{004}, \texttt{006}, and \texttt{009}. For every returned receptor, the script writes the GPCRdb entry name and amino-acid sequence in FASTA format and records the number of sequences and minimum/maximum sequence length in \texttt{dataset\_summary.csv}. GPCRdb nomenclature and receptor-family resources are described by P\'andy-Szekeres et al. \cite{pandyszekeres2023gpcrdb}.
-	
-	The repository-level names \texttt{classA\_001} through \texttt{classT2} are used consistently for all subsequent data products. These names provide stable links among sequence, topology, structure, matrix, reference-alignment and software-output folders.
-	
-	\subsection*{2. Construction of the reduced 19-protein subsets}
-	The reduced benchmark was generated as a deterministic subset rather than by repeated random sampling. The selected receptor names for the seven groups with at least 19 members are stored verbatim in \texttt{GPCRdb/List19Proteins.txt}. Corresponding sequence, structure, matrix and alignment folders use the suffix \texttt{\_19}. This representation was introduced to standardize input size for structure-alignment workflows and to support software with practical input-size constraints. The mTM-align family of algorithms is one of the structural-alignment methods represented in the archived benchmark outputs \cite{dong2018mtmalign}. Groups containing fewer than 19 proteins in the full collection (B1 and F) are used directly rather than duplicated under an artificial \texttt{\_19} label.
-	
-	\subsection*{3. Transmembrane-topology annotations}
-	Per-residue topology annotations are stored in \texttt{GPCRdb/sequences/tmregions/} as \texttt{*\_predicted\_topologies.3line}. Each entry contains a FASTA-like identifier line, the full protein sequence, and a same-length topology string. In these files, \texttt{M} identifies membrane-spanning residues, whereas \texttt{I} and \texttt{O} encode residues on the two non-membrane sides of the topology. The topology-prediction workflow used DeepTMHMM, a deep-learning method for alpha- and beta-transmembrane protein topology prediction \cite{hallgren2022deeptmhmm}. Full and reduced topology files preserve the same receptor naming used in the FASTA collections.
-	
-	DeepTMHMM was used for the repository topology files described in this article. The related research article additionally reports an experimental case study whose transmembrane interval provenance is documented in a separate archived interval file; users reproducing that case study should consult the interval file rather than assuming that the repository topology files were used for every downstream metric.
-	
-	\subsection*{4. AlphaFold structure and PAE acquisition}
-	Predicted structures and confidence data were acquired from the AlphaFold Protein Structure Database, which distributes AlphaFold predictions at proteome scale \cite{jumper2021alphafold,varadi2024afdb}. The acquisition script \texttt{scripts/download.py} maps each receptor to its UniProt accession and requests AlphaFold database model version~6 using the file patterns
-	
-	\begin{verbatim}
-		AF-{UniProt_ID}-F1-model_v6.pdb
-		AF-{UniProt_ID}-F1-predicted_aligned_error_v6.json
-	\end{verbatim}
-	
-	The PDB file is stored under \texttt{GPCRdb/alphafold\_pdb/} and the predicted-aligned-error JSON file under \texttt{GPCRdb/alphafold\_json/}. JSON records used in this dataset contain a \texttt{predicted\_aligned\_error} matrix. These PAE matrices are retained as raw confidence-associated data so that alternative weighting or filtering functions can be applied without regenerating structural predictions.
-	
-	For two receptors in the full collection, no AlphaFold model was available at the time of acquisition: \texttt{npy6r\_human} in \texttt{classA\_002} and \texttt{cm12\_human} in \texttt{classA\_003}. These entries were replaced with experimentally determined structures from the RCSB Protein Data Bank, selected by maximum coverage of the corresponding GPCRdb sequence and, secondarily, by reported resolution and preference for X-ray crystallography. The replacement PDB entries and chains are recorded in the repository manifest. No coordinates were imputed for missing residues.
-	
-	\subsection*{5. C$\alpha$ distance matrices and residue-index maps}
-	Structural distance files were generated with \texttt{scripts/distanceandindex.py}, which uses NumPy and Biopython's \texttt{Bio.PDB.PDBParser} \cite{cock2009biopython}. For each PDB file, the first model is read. Chain A is used when present; otherwise, the first available chain is selected. Hetero residues and residues lacking a C$\alpha$ atom are skipped. If $\mathbf{x}_i$ and $\mathbf{x}_j$ are the Cartesian C$\alpha$ coordinates of residues $i$ and $j$, the stored distance is
-	
-	\begin{equation}
-		D_{ij}=\min\left(\lVert \mathbf{x}_i-\mathbf{x}_j \rVert_2, 50\,\text{\AA}\right).
-	\end{equation}
-	
-	Matrices are written as decimal CSV files (\texttt{*\_D.csv}). A companion integer file (\texttt{*\_idx.csv}) stores the PDB residue number for each matrix row/column, allowing matrix indices to be reconciled with residue numbering even when a coordinate file contains missing or excluded records.
-	
-	\subsection*{6. Auxiliary PAE-derived confidence weights}
-	The script \texttt{scripts/generar.py} reads the PAE array from each AlphaFold JSON record and transforms it into an auxiliary confidence-weight matrix using
-	
-	\begin{equation}
-		W_{ij}=\exp\left(-\frac{\mathrm{PAE}_{ij}}{\tau}\right), \qquad \tau=10.0.
-	\end{equation}
-	
-	The generated matrices are stored as \texttt{*\_W.csv} in \texttt{GPCRdb/weights/}. The source PAE data are preserved separately, so users can recompute $W$ with a different $\tau$ or use the PAE values directly. These matrices are provided as reusable auxiliary data; the current TM-M2StructAlign optimization does not load \texttt{*\_W.csv} and instead derives its internal structural lDDT objective from C$\alpha$ distance matrices.
-	
-	\subsection*{7. Reference alignments}
-	GPCRdb alignment services were used to retain family-specific reference residue correspondences. Reduced references were generated by \texttt{scripts/downloadmsareferences\_19.py}, which requests \url{https://gpcrdb.org/services/alignment/protein/{protein_list}/} for the explicit list of receptors in each 19-protein subset. Returned aligned sequences are written in FASTA format. The repository also contains MSF-compatible versions used by scoring utilities. Reference files are named after the corresponding dataset, enabling direct pairing with predicted alignments.
-	
-	\subsection*{8. Precomputed alignment outputs and structural-alignment workflows}
-	The dataset retains alignment files generated during benchmark preparation so that users need not rerun every third-party tool before inspecting or extending the benchmark. Per-dataset FASTA files are located in \texttt{GPCRdb/precomputed/}; a global \texttt{baselines.csv} stores the fields \texttt{dataset}, \texttt{method}, \texttt{objective\_1}, \texttt{objective\_2}, \texttt{fasta}, \texttt{status}, and \texttt{message}. The objective fields correspond to the two internal TM-M2StructAlign optimization criteria used to project conventional alignments into the same objective space; they are distinct from external evaluation endpoints such as GPCRdb-based SP/TC, TM-pair F1, TM-gap rate, and FoldMason MSTA-LDDT. These tabular values are provided as machine-readable experiment records rather than as conclusions of this data article.
-	
-	Structure-alignment outputs and logs are additionally grouped under \texttt{Tests/}. The repository provides dedicated workflows for Caretta \cite{akdel2020caretta}, MUSTANG \cite{konagurthu2006mustang}, mTM-align \cite{dong2018mtmalign}, FoldMason \cite{gilchrist2026foldmason}, and US-align \cite{zhang2022usalign}. Shell scripts in \texttt{scripts/} define the batch execution and data-preparation steps. FoldMason's use of local distance-difference information is related to the lDDT framework used broadly for superposition-free structural assessment \cite{mariani2013lddt}. Software versions, execution dates and binary or source checksums for locally installed aligners are recorded in \texttt{scripts/versions.csv} and in the per-method metadata files under \texttt{Tests/*/}. Where a web service did not expose its version at execution time, this is recorded as unavailable in the corresponding metadata file. Users should rely on the stored status/log information to identify successful, partial, or unavailable executions for a specific tool/dataset combination.
-	
-	\subsection*{9. Reproducibility and provenance}
-	The acquisition and transformation pipeline is retained with the data. Key files include \texttt{downloadsequences.py}, \texttt{download.py}, \texttt{downloadmsareferences\_19.py}, \texttt{generar.py}, \texttt{distanceandindex.py}, conversion and metric-preparation scripts, and shell workflows for the structural aligners.
-	
-	The exact dataset snapshot described in this article is archived in Zenodo as version 1.0.0~\cite{zambrano2026gpcrdataset}, and corresponds to Git commit \texttt{75287f1da907248aa29b8fb5adf17a4c63891797} of the public
-	\texttt{TM-M2StructAlign/Dataset\_Structural\_GPCRs} repository.
-	The repository README specifies CC BY 4.0 for the compiled/derived dataset while retaining the attribution and licensing conditions of the upstream data sources. The organization is intended to facilitate findability, accessibility, interoperability and reuse in line with FAIR data principles \cite{wilkinson2016fair}.
-	
-	\section*{LIMITATIONS}
-	The dataset is a targeted benchmark rather than a complete census of all human GPCRs: it contains 284 receptors from the nine selected groups/subclasses used in the associated alignment study, and its conclusions should not be generalized to non-GPCR membrane proteins. The seven reduced 19-protein datasets are deterministic subsets of the full groups and must not be treated as independent biological samples. Structural files depend on the AlphaFold database model version used during acquisition and are frozen at model version~6; future database releases may change coordinates or confidence values. For two receptors, experimentally determined replacements were used instead of AlphaFold models; their provenance is recorded in the repository manifest. Predicted structures, especially for very long receptors such as adhesion GPCRs, can contain regions of heterogeneous confidence. PAE-derived weights inherit this uncertainty and the fixed $\tau=10$ transformation used here; they are auxiliary reusable data and should not be interpreted as the weighting scheme of the current TM-M2StructAlign structural objective. Precomputed aligner outputs are heterogeneous because third-party methods differ in accepted input sizes, formats and failure modes; absent or failed executions should not be interpreted as numerical zeroes, and the stored status/log fields should be checked. Software versions of web-based comparison methods (ClustalW, Kalign, MAFFT, T-Coffee, TM-Aligner) were not always exposed by the remote services at execution time and are recorded as unavailable in the associated metadata files; exact regeneration of those precomputed outputs may therefore require re-execution rather than re-scoring. The GitHub commit provides a source-level provenance identifier, whereas the archived dataset version is persistently identified by the Zenodo DOI \url{https://doi.org/10.5281/zenodo.23243974}.
-	
-	\section*{ETHICS STATEMENT}
-	The authors have read and follow the ethical requirements for publication in \textit{Data in Brief}. The current work does not involve human participants, human biological samples, animal experiments, or data collected from social media platforms. It uses publicly available protein sequence, annotation and predicted-structure records together with computationally derived data.
-	
-	\section*{CRediT AUTHOR STATEMENT}
-	 \textbf{Joel Cede\~no-Mu\~noz:} Conceptualization, Methodology, Software, Supervision, Project administration, Validation, Writing -- review \& editing. \textbf{Cristian Zambrano-Vega:} Conceptualization, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft. \textbf{Antonio J. Nebro:} Methodology, Supervision, Validation, Writing -- review \& editing.
-	
-	\section*{DECLARATION OF COMPETING INTERESTS}
-	The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
-	
-	\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES IN THE MANUSCRIPT PREPARATION PROCESS}
-	During the preparation of this work the authors used ChatGPT (OpenAI) to support manuscript organization, language editing, and consistency checking against the journal and project documentation. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
-	
-	\section*{ACKNOWLEDGEMENTS}
-	The authors would like to express their gratitude to the State Technical University of Quevedo for the support provided throughout this research. Its continuous encouragement and institutional resources have been invaluable to the development of this study.
-	
-	The authors also acknowledge GPCRdb, UniProt-linked records, the AlphaFold Protein Structure Database, the RCSB Protein Data Bank, and the developers of the alignment software represented in the repository for making their scientific resources available to the community.
-	
-	\renewcommand{\refname}{REFERENCES}
-	\bibliography{references}
-	
+\section*{ARTICLE INFORMATION}
+\subsection*{Article title}
+A Curated Dataset of Human GPCR Sequences, Predicted Structures, Transmembrane Topologies, and Reference Alignments for Structural Bioinformatics
+\subsection*{Authors}
+Joel Cedeño-Muñoz$^{1}$, Cristian Zambrano-Vega$^{2*}$, Antonio J. Nebro$^{3,4}$
+\subsection*{Affiliations}
+$^{1}$ Faculty of Animal and Biology Sciences, State Technical University of Quevedo, Av. Quito km 1.5 vía a Santo Domingo, Quevedo 120503, Los Ríos, Ecuador.
+
+$^{2}$ Faculty of Computer Science, State Technical University of Quevedo, Av. Quito km 1.5 vía a Santo Domingo, Quevedo 120503, Los Ríos, Ecuador.
+
+$^{3}$ ITIS Software, Ada Byron Research Building, University of Málaga, Málaga 29071, Andalusia, Spain.
+
+$^{4}$ Department of Computer Languages and Computer Science, University of Málaga, Málaga 29071, Andalusia, Spain.
+\subsection*{Corresponding author's email address}
+* Cristian Zambrano-Vega, \href{mailto:czambrano@uteq.edu.ec}{czambrano@uteq.edu.ec}.
+\subsection*{Keywords}
+G protein-coupled receptors; AlphaFold2; structural bioinformatics; transmembrane proteins; generic residue numbering; reproducibility; multiple sequence alignment
+\subsection*{Abstract}
+This data article describes a curated benchmark of 316 full-length human G protein-coupled receptor (GPCR) sequences across 15 panels. The benchmark retains 284 sequences from nine historical panels and adds 32 class A receptors across six families. It includes sequence and topology annotations, predicted and experimental coordinates where available, C$\alpha$ distance matrices, residue-index maps, and archived alignment outputs. GPCRdb generic residue numbering provides two reference views per panel, one for TM1--TM7 and one including H8 where annotated. The structural data include separate GPCRdb-labelled active and inactive predictions for 31 of the added receptors, with sequence, chain and coverage checks. Per-record provenance identifies the source of the models and topologies, and audit tables document unresolved structural cases and state-related uncertainties. The resource supports reproducible analyses of residue correspondence, transmembrane topology, structural coverage and conformational sensitivity.
+
+
+\section*{SPECIFICATIONS TABLE}
+\begin{longtable}{|p{4cm}|p{11cm}|}
+\hline
+\textbf{Subject} & Bioinformatics \\ \hline
+\textbf{Specific subject area} & Structural bioinformatics and sequence and structure benchmarking of human G protein-coupled receptors. \\ \hline
+\textbf{Type of data} & Protein sequences and alignments (FASTA, MSF), topology annotations (three-line text, GFF3), coordinates (PDB), optional predicted aligned error (JSON), residue mappings, distance matrices, alignment records and audit tables (CSV), source exports (XLSX), and Python and shell scripts. \\ \hline
+\textbf{Data collection} & GPCRdb supplied receptor sequences, classification, generic numbering and state-specific predicted models. AlphaFold DB supplied additional predictions and confidence files, and the RCSB PDB supplied experimental structures used where available. DeepTMHMM annotations and GPCRdb helix boundaries were mapped to the benchmark sequences. Coordinate-derived data and numbered reference alignments were computed locally. \\ \hline
+\textbf{Data source location} & Public online records from GPCRdb, AlphaFold DB, UniProt-linked records and the RCSB Protein Data Bank. Curation and data processing were performed at the State Technical University of Quevedo in collaboration with the University of Málaga. \\ \hline
+\textbf{Data accessibility} & The base revision candidate is available in GitHub at \url{https://github.com/TM-M2StructAlign/Dataset_Structural_GPCRs/tree/ca1fdf5a71c813765fa01331fec99df9f038a6a4}. The precomputed FASTA formatting update is applied in the local revision working copy. The revised dataset version and archive identifier remain to be assigned. Zenodo DOI \url{https://doi.org/10.5281/zenodo.23243974} identifies version 1.0.0, the original dataset \cite{zambrano2026gpcrdataset}. \\ \hline
+\textbf{Related research article} & J. Cedeño-Muñoz, C. Zambrano-Vega and A. J. Nebro, TM-M2StructAlign: A Multiobjective Tool for Structure-Guided Multiple Sequence Alignment of G Protein-Coupled Receptors Using AlphaFold2-Derived Constraints (associated manuscript) \cite{cedeno2026structalign}. \\ \hline
+\end{longtable}
+\setcounter{table}{0}
+
+\section*{VALUE OF THE DATA}
+\begin{itemize}
+\item The benchmark links full-length receptor sequences, topology annotations, coordinates and structural derivatives through stable receptor IDs.
+\item Fifteen panels provide biologically defined groups with a range of sequence counts and lengths, including six additional non-orphan class A families.
+\item Generic-position references and residue maps support evaluation of alignments in annotated transmembrane segments and separate analysis of helix H8.
+\item Paired state-labelled models provide a controlled subset for studying conformational sensitivity, with differences in sequence coverage and state evidence recorded.
+\item Archived alignments, tool outputs, source exports and checksums allow users to audit and reproduce individual processing steps.
+\end{itemize}
+
+\section*{BACKGROUND}
+G protein-coupled receptors share a seven-transmembrane helical architecture despite considerable sequence diversity. Structural information can improve the interpretation of residue correspondence when sequence similarity is low \cite{cvicek2016gross}. GPCRdb provides receptor classifications, generic numbering and state-specific models \cite{pandyszekeres2023gpcrdb}. AlphaFold and AlphaFold DB provide predicted structures and confidence information \cite{jumper2021alphafold,varadi2024afdb}.
+
+The original benchmark made available the inputs and intermediate products of a structure-aware GPCR alignment study \cite{cedeno2026structalign,cedeno2025tmpm2align}. This revision adds receptor families and documents the sequence, topology, model and reference evidence needed to reproduce or extend the dataset.
+
+\section*{DATA DESCRIPTION}
+\subsection*{Dataset composition}
+The revised collection contains 316 unique human receptor sequences. Class A contributes 210 sequences in ten panels. Table 1 gives panel membership counts and the minimum and maximum sequence lengths from \path{Data/sequences/panel_inventory.csv}. The six additions retain all 284 original sequences. Melatonin and Steroid each contain two sequences and can be used for pairwise comparisons. The benchmark uses the complete membership of each of its 15 panels.
+
+\begin{longtable}{p{3.35cm}p{5.1cm}rrr}
+\caption{Composition of the full human GPCR sequence panels.}\label{tab:composition}\\
+\toprule
+\textbf{Repository panel} & \textbf{GPCR group} & \textbf{N} & \textbf{Min. aa} & \textbf{Max. aa} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Repository panel} & \textbf{GPCR group} & \textbf{N} & \textbf{Min. aa} & \textbf{Max. aa} \\
+\midrule
+\endhead
+\path{classA_001} & Class A aminergic & 36 & 339 & 590 \\
+\path{classA_002} & Class A peptide & 76 & 290 & 757 \\
+\path{classA_003} & Class A protein & 30 & 333 & 764 \\
+\path{classA_004} & Class A lipid-related & 36 & 300 & 488 \\
+\path{Melatonin} & Class A melatonin & 2 & 350 & 362 \\
+\path{Nucleotide} & Class A nucleotide & 12 & 318 & 412 \\
+\path{Steroid} & Class A steroid & 2 & 330 & 375 \\
+\path{Alicarboxylic_acid} & Class A alicarboxylic acid & 5 & 334 & 387 \\
+\path{Retinal} & Class A retinal & 7 & 345 & 478 \\
+\path{Proton} & Class A proton & 4 & 337 & 380 \\
+\path{classB1} & Class B1 (Secretin) & 15 & 411 & 593 \\
+\path{classB2} & Class B2 (Adhesion) & 33 & 457 & 6306 \\
+\path{classC} & Class C (Glutamate) & 22 & 345 & 2367 \\
+\path{classF} & Class F (Frizzled) & 11 & 537 & 787 \\
+\path{classT2} & Class T2 (Taste 2) & 25 & 291 & 338 \\
+Total &  & 316 & 290 & 6306 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Repository organization}
+Table 2 identifies the principal files. The root \path{Data/} contains materials from multiple sources. \path{Data/GPCRdb_reference_alignments/} identifies the GPCRdb reference products. The legacy directory name \path{alphafold_pdb/} is retained for compatibility and holds coordinates with different provenance, which is recorded in the structural manifests. Input paths in the baseline index are relative to the data root.
+
+\begin{longtable}{p{6cm}p{9.2cm}}
+\caption{Principal paths in the benchmark repository.}\label{tab:files}\\
+\toprule
+\textbf{Path} & \textbf{Contents} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Path} & \textbf{Contents} \\
+\midrule
+\endhead
+\path{Data/sequences/} & Full-length FASTA, receptor manifest, panel inventory, three-line topologies and source metadata. Historical GFF3 availability varies. \\
+\path{Data/alphafold_pdb/} and \path{Data/alphafold_json/} & Primary coordinate inputs and available AlphaFold PAE. Consult the provenance tables for the actual source of each coordinate file. \\
+\path{Data/distances/} and \path{Data/weights/} & C$\alpha$ distance matrices and residue-index maps. Auxiliary confidence weights are available for selected historical predictions. \\
+\path{Data/conditions/} and \path{Data/structural_inputs.csv} & Separate GPCRdb-labelled state conditions, structural input paths, chain identifiers and checksums for the class A additions. \\
+\path{Data/GPCRdb_reference_alignments/} & Historical full-length FASTA and MSF files, numbered TM1--TM7 and TM1--TM7+H8 views, column maps and receptor residue mappings. \\
+\path{Data/precomputed/} & Archived and control alignments indexed by panel and method. The legacy baseline index records path, status and execution messages. \\
+\path{Data/audit/} and \path{scripts/} & Source receipts, model and reference audits, diagnostics, release inventory, normalization and verification scripts. \\
+\path{Tests/} & Archived execution files, software outputs and historical RMSD diagnostics. \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Structural and reference files}
+The primary coordinate tree contains 314 PDB files for 316 receptors. Of the benchmark sequences, 305 have exact full-length C$\alpha$ correspondence and 312 have full C$\alpha$ coverage over the transmembrane mask used as input. Of the 316 receptors, 309 have a distance-matrix and index pair whose numbering agrees with the audited coordinate file. Sequence completeness, transmembrane coverage and consistency of derived files are separate checks.
+
+Thirty numbered reference alignments cover the 15 panels in two views. Each view includes a column map and can be paired with the benchmark FASTA through the receptor-level residue map. Older full-length references remain available for the nine historical panels. The baseline index contains 102 historical entries, and de novo sequence controls are available for the new groups. Users can check panel composition and sequence recovery for specific archived alignments in the FASTA audit.
+
+
+\section*{EXPERIMENTAL DESIGN, MATERIALS AND METHODS}
+\subsection*{1. Receptor selection and sequence acquisition}
+The original acquisition used the GPCRdb protein family service and the family identifiers preserved in the panel inventory. For the revision, we retained these 284 benchmark FASTA records and selected 32 human class A additions from the GPCRdb structural-model inventory, cross-checked against individual receptor records. The 32 additions comprise Melatonin (2), Nucleotide (12), Steroid (2), Alicarboxylic acid (5), Retinal (7) and Proton (4). Membership and provenance are recorded per sequence with a SHA-256 sequence digest.
+
+The expansion addresses named non-orphan class A families that were absent from the original dataset. The orphan class A receptors are deferred pending an accession-level classification and eligibility audit. O1 and O2 fall outside the class A expansion and would require separate olfactory panels. V1 and unclassified records are outside the defined panel set. Table 1 defines the coverage of the benchmark.
+
+\subsection*{2. Panel policy and historical 19-receptor subsets}
+The earlier repository included seven deterministic subsets of 19 receptors to accommodate practical input limits of the historical structural-alignment workflow. Their archived lists produced unequal subfamily representation. The revision removes these subsets, their active derivatives and their baseline-index rows from the analysis tree. The full membership of every revised panel is used for input preparation. Historical outputs remain traceable in version 1.0.0 and the archived \path{Tests/} tree.
+
+\subsection*{3. Transmembrane topology}
+The three-line files contain an identifier, the full benchmark sequence and a topology string of the same length. DeepTMHMM supplies a reproducible prediction of membrane-spanning and sidedness states \cite{hallgren2022deeptmhmm}. This prediction layer supports methods that accept the same input representation for GPCR and other membrane-protein families. GPCRdb provides curated helix boundaries where available and numbered sites for a separate reference layer.
+
+Of the 316 topologies, 314 are DeepTMHMM annotations matched to the benchmark sequence. The two provisional opsin records, OPSB and OPSR, encode the curated GPCRdb TM1--TM7 intervals as membrane and positions outside these intervals as U (unassigned). The comparison for the 314 receptors with DeepTMHMM found that 71.2\% of numbered GPCRdb TM residues were classified as membrane by DeepTMHMM, using all compared residues as the denominator. For the 15 controls with both sets of full helix boundaries, the median per-receptor Jaccard index was 0.716. H8 was excluded from this topology comparison. The source and scope of each annotation are recorded in \path{Data/sequences/tmregions/topology_sources.csv} and the Phase 3 audit.
+
+\subsection*{4. Structure acquisition, receptor chains and activation states}
+Primary historical coordinates include AlphaFold DB predictions obtained through UniProt accessions. The source manifests distinguish AlphaFold DB, GPCRdb predictions and experimental PDB entries. The local Q99463 model, \path{AF-Q99463-F1}, matches all 290 residues of the NPY6R benchmark sequence and has a C$\alpha$ atom for every mapped residue. We corrected the CMKLR2 entry name to \path{cml2_human} (UniProt P46091) and verified its sequence and structure linkage. The confirmed experimental entry in the primary structure tree is PDB 7WUJ chain E, an active ADGRG4 fragment with partial full-length coverage.
+
+For each retained experimental coordinate chain, selection prioritizes receptor identity, alignment to the benchmark sequence, C$\alpha$ coverage of numbered transmembrane sites, construct differences, state evidence, and model or experimental quality where applicable. The receptor chain is assigned by sequence correspondence. Identifiers such as chain A are recorded from the matched coordinate file. X-ray crystallography and cryo-EM are considered under the same criteria. Coordinate records from auxiliary chains, insertions and absent residues are excluded from the relevant correspondence.
+
+For the 32 class A additions, we retrieved both GPCRdb-labelled states per receptor. Thirty-one pairs match the full benchmark sequence and cover its numbered TM1--TM7 positions. The primary inputs use the inactive-labelled member of these 31 pairs. The active and inactive conditions each contain all 31 matched receptors, with separate inputs and matched sequence memberships. For OPSR, both GPCRdb predictions differ at two amino acids from the benchmark sequence. The primary tree uses the exact-sequence AlphaFold DB model P04000 with activation state unassigned. The Retinal panel therefore has seven primary entries and six paired entries per state.
+
+State labels in the paired files are the source labels. An inspection of C$\alpha$ separations from 3x50 to 6x34 and 6x30 showed increases of at least 0.5 \AA{} in both distances for 25 of the 31 pairs under the active label. Two pairs had decreases greater than 0.5 \AA{} in both distances, and four had small or mixed changes. These geometric checks flag cases for review. The inherited primary panels have mixed or undetermined state evidence and are unsuitable for analyses that require uniform activation states without further curation.
+
+\subsection*{5. Structural distances, index maps and confidence data}
+For each usable coordinate input, we stored a square matrix of Euclidean distances between C$\alpha$ atoms, capped at 50 \AA{}, and an index mapping each row to the receptor residue number. The audited structures exclude residues without C$\alpha$ coordinates. The paired additions and the OPSR control generated 63 matrix and index pairs. The Phase 4 test verified 94 installed coordinate-to-sequence mappings across the primary and paired inputs and scored 18 sequence-control and input-root combinations with Transept-core.
+
+Available AlphaFold DB predicted aligned error (PAE) JSON files remain alongside their original provenance. Historical auxiliary confidence weights were computed as the exponential of negative PAE divided by 10. The GPCRdb state-specific coordinate downloads used for the additions did not include corresponding PAE arrays. These inputs carry no inferred PAE weights.
+
+\subsection*{6. GPCRdb reference alignments and timestamps}
+We retrieved 12 official GPCRdb generic-number exports on 18 December 2026 (16:04:29--16:09:36 UTC). The source manifest in \path{Data/audit/phase3/sources/source_snapshots.csv} records each URL, UTC timestamp, source filename, numbering scheme and SHA-256. The export interface did not display a release identifier. The archives and their hashes identify the numbered observations used in this revision. The historical full-length alignments have no verified original download timestamp and are identified by their historical Git snapshot.
+
+For each panel, we constructed a TM1--TM7 view and a TM1--TM7+H8 view, including H8 only where GPCRdb provided generic numbers. A column represents a verified generic position within its scheme and segment. A gap denotes the absence of a verified mapped residue for that receptor in that column. Each amino acid was checked against the full-length benchmark FASTA. We mapped 72,879 numbered residue positions, of which 68,462 belong to TM1--TM7 and 4,417 to H8. H8 was available for 307 receptors. The residue and column maps record the numbering scheme, generic label, segment, FASTA position, and source locator.
+
+Evaluation against the supplied reference views uses the numbered TM positions, with H8 available as a separate extension. Unnumbered loops and termini are outside these views. Analysis tools can still take the full-length sequences as input. Legacy full-length alignments are retained as descriptive references. For example, the historical AGRV1 row contains 5,061 residues versus 6,306 in the benchmark sequence and has no full-length column mapping. Its verified generic-position mapping remains available. Full-length source alignments for the six new panels remain to be acquired.
+
+\subsection*{7. Precomputed alignments and FASTA formatting}
+Precomputed baseline files cover sequence methods and structure-guided methods including Caretta, mTM-align, MUSTANG, FoldMason, and US-align \cite{akdel2020caretta,dong2018mtmalign,konagurthu2006mustang,gilchrist2026foldmason,zhang2022usalign}. Archived outputs retain their original method provenance and status. Their sequence memberships or residue coverage can vary by method and execution. The six added panels have sequence controls, while a complete set of newly generated baselines remains outside the current candidate.
+
+We standardized active precomputed FASTA files to one aligned sequence line per record. This changed the wrapping in 78 of 128 files. Across all 4,078 records, we preserved the original headers, record order, amino-acid characters and gaps. Validation confirmed unique identifiers and equal aligned row lengths within each file. The audit at \path{Data/audit/phase7/precomputed_fasta_audit.csv} records checksums of canonical alignments, panel-ID agreement and ungapped-sequence discrepancies for shared IDs. It flags 51 files with a different ID set from the panel and nine with at least one sequence difference for shared IDs. Users should resolve those differences against the archived execution metadata before treating such outputs as full-panel baselines.
+
+\subsection*{8. RMSD and sensitivity to conformational state}
+Historical RMSD files in \path{Tests/} record outputs from Caretta and mTM-align. We reproduced 6,811 Caretta pairwise values at the stored four-decimal precision using archived alignments and coordinates. We reproduced the 16 mTM-align common-core values from the archived common-core coordinates, with a maximum difference of 0.000041 \AA{}. The mTM-align pairwise matrices and global log values are separate quantities. Recalculating the first off-diagonal entry from final outputs differed in 15 of 16 archived pairwise matrices. The two historical class B2 global log values were undefined.
+
+For the numbered TM1--TM7 diagnostic, we match positions by segment, numbering scheme and generic label and retain the intersection with C$\alpha$ coordinates in both structures. The Kabsch procedure estimates the proper least-squares rotation after centring the two point sets \cite{kabsch1976rotation}. RMSD is the square root of the mean squared Euclidean distance after superposition, reported in \AA{}. Audit files record the number of matched coordinates, coverage, source state and coordinate checksums.
+
+The analysis includes 31 same-receptor predicted state pairs and 198 comparisons within a source-labelled state across receptors from the same panel. Predicted same-receptor pairs have a median RMSD of 1.73 \AA{} (range 0.16--3.39 \AA{}). The experimental MCHR1 control between PDB 8WWK and 8YNS chain R gave 2.41 \AA{} on 222 of 228 numbered C$\alpha$ sites. RMSD is a diagnostic of the compared coordinates, alignment correspondence and coverage. Cross-panel or cross-state comparisons require the underlying correspondence and coverage to be reported.
+
+\subsection*{9. Reproducibility and provenance}
+The dataset repository retains source records, processing scripts, receptor and file manifests, and SHA-256 inventories. The auditable inputs include the dates and hashes of the numbered GPCRdb exports, structure sources, distinct paired root directories and aligner status fields. The data root defaults to \path{Data/} and shared workflow scripts can read a different root through \path{BENCHMARK_DATA_ROOT}. \path{scripts/verify_release_candidate.py} checks sequence and topology agreement, references, baseline paths and installed structural inputs.
+
+The Git snapshot in the Specifications Table identifies the base candidate. The FASTA formatting update is documented separately in the local audit. The version-specific archive record cited for the original release remains available for historical reproduction. Source-specific terms and attribution accompany the relevant inputs. This versioning and provenance design supports reuse under the FAIR principles \cite{wilkinson2016fair}.
+
+
+\section*{LIMITATIONS}
+The 316-receptor dataset is a targeted benchmark. Orphan class A, O1, O2, V1 and unclassified GPCRs are outside this revision. The complete GPCRdb alignments for the newly added panels are pending. Numbered reference views document a structurally interpretable subset of sequence positions. Some GPCRdb and DeepTMHMM annotations differ in coverage, and OPSB and OPSR use provisional GPCRdb masks.
+
+The primary tree contains 11 structural holds: nine sequence, coverage or isoform discrepancies and two receptors without an installed primary PDB (\path{celr2_human} and \path{celr3_human}). The state-matched subset is limited to 31 class A additions, six of whose geometric checks require further review. Separate audit examples, including MCHR1, do not establish a common activation state for all historical models. Analyses requiring matched state or complete coordinates should use the manifests to define a suitable subset.
+
+Historical baselines differ in completeness, source coordinates and reported method versions. The formatting conversion preserves these properties. Regeneration of the full baseline set for the revised inputs remains pending, along with a frozen release of the candidate.
+
+\section*{ETHICS STATEMENT}
+The study uses publicly available protein sequence, annotation and structure records and computationally derived data. It involved no human participants, newly collected human biological samples, animal experiments or social media data.
+
+\section*{CRediT AUTHOR STATEMENT}
+Joel Cedeño-Muñoz: Conceptualization, Methodology, Software, Supervision, Project administration, Validation, Writing -- review and editing.
+
+Cristian Zambrano-Vega: Conceptualization, Validation, Formal analysis, Investigation, Data curation, Visualization, Writing -- original draft.
+
+Antonio J. Nebro: Methodology, Supervision, Validation, Writing -- review and editing.
+
+\section*{DECLARATION OF COMPETING INTERESTS}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{ACKNOWLEDGEMENTS}
+The authors thank the State Technical University of Quevedo for institutional support. The authors also acknowledge GPCRdb, UniProt, AlphaFold DB, the RCSB Protein Data Bank and the developers of the alignment software represented in the repository.
+
+\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES IN THE MANUSCRIPT PREPARATION PROCESS}
+ChatGPT (OpenAI) was used to assist with manuscript organization, drafting and language editing, and to check consistency with the revision records. The authors will verify and approve the final text and take responsibility for the published content.
+
+\renewcommand{\refname}{REFERENCES}
+\bibliography{references}
 \end{document}
