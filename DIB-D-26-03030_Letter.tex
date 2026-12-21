@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[utf8]{inputenc}\fi
+\usepackage[margin=21mm]{geometry}
+\IfFileExists{nameref.sty}{\usepackage[hidelinks]{hyperref}}{\usepackage{url}}
+\emergencystretch=2em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+
+\hfill 21 December 2026
+
+Editor-in-Chief\\
+\textit{Data in Brief}
+
+\textbf{Re: Major revision of manuscript DIB-D-26-03030}
+
+Dear Editor,
+
+On behalf of my co-authors, I submit for your consideration our revised manuscript, \textit{A Curated Dataset of Human GPCR Sequences, Predicted Structures, Transmembrane Topologies, and Reference Alignments for Structural Bioinformatics}. We thank Reviewer 1 for identifying how receptor selection, residue numbering and conformational state affect the comparisons that this dataset can support.
+
+Version 2.0.0 of the dataset is publicly available on Zenodo under a CC BY 4.0 license (\url{https://doi.org/10.5281/zenodo.25472224}). It contains 316 human receptors in 15 panels. The revised title reflects the use of structural predictions from multiple sources.
+
+We reproduce Reviewer 1's comments in italics below. Section numbers in our responses refer to the revised Methods. Line numbers in the comments refer to the original submission.
+
+\medskip
+\textbf{\large Reviewer 1 --- Major issues}
+\par\medskip\textbf{1. Coverage of class A}\par\nopagebreak
+{\small\itshape In contrast to the other classes, Class A got limited to only the first 4 families in GPCRdb (aminergic, peptide, protein, lipid). Families melatonin, nucleotide, steroid, alicarboxylic acid, retinal, proton and orphan receptors got omitted. I would accept justification of omitting orphan receptors and even the two odorant classes (O1, O2 - not class A), but the authors don't provide reasons why the other class A families are left out other than this is not a full GPCR set. Sequences and AlphaFold models are available for all of these missing families, so I can't really see a reason.\par}
+\textbf{Response.} We expanded class A to 210 receptors across ten panels by including 32 receptors in six families: melatonin (2), nucleotide (12), steroid (2), alicarboxylic acid (5), retinal (7) and proton (4). This expands the original nine panels to 15. The class A Orphan category is heterogeneous. Defining alignment panels for these receptors requires a separate assessment of sequence homology. This exclusion is specific to that category. The class C panel includes seven orphan receptors. O1 and O2 require separate olfactory panels. We also specify that V1 and unclassified records fall outside the present scope. \textit{(Table 1 and Section 1.)}
+\par\medskip\textbf{2. Selection of the 19-receptor subsets}\par\nopagebreak
+{\small\itshape First mentioned on line 127, authors describe the 19 receptor limited set as a ``deterministic subset''. I agree that a random sampling would not have been ideal, but authors don't describe the criteria / selection process for the deterministic subset. In the aminergic classA\_001\_19 set, I counted 5 muscarinic, 12 5-hydroxytriptamine, 1 dopamine and 1 adrenoceptor entries. There are 0 histamine and 0 trace amine receptors, 12 out 12 5-hydroxytriptamine and 1 out of 9 adrenoceptor. This is a very imbalanced subset. I would suggest authors to reconsider the selection for ALL deterministic subsets and have a more balanced distribution for the subfamilies.\par}
+\textbf{Response.} The size limit accommodated an earlier structural alignment workflow. As the aminergic example illustrates, a reproducible list can still overrepresent individual subfamilies. We removed all seven subsets, their derivatives and their baseline index entries from the current analysis. Sequence analyses now use full panels. The paired structural analysis applies the eligibility criteria described below. This preserves the observed composition of each panel without assuming equal representation of subfamilies. \textit{(Section 2.)}
+\newpage
+\par\medskip\textbf{3. Which alignment columns can serve as references?}\par\nopagebreak
+{\small\itshape Segments without generic numbers assigned (termini and some loop segments) in the GPCRdb alignments are not really suitable to act as reference alignments. GPCRdb employs structure-based sequence alignments but those only apply to segments with generic numbers (TM1-7, H8, ICL1-2 in some classes, ECL1 in some classes, 3 residues in ECL2). GPCRdb alignments of regions without a generic number are not real alignments just more or less spatial positionings of loop ends. I would reconsider limiting the segments to either just TM1-7 and H8 or the full segment list with generic numbers above. Alternatively, the tests and calculations should work with two metrics: one for just the limited segments and another for the full GPCRs.\par}
+\textbf{Response.} We adopted the suggested restriction. Each panel has two reference alignments, one covering generically numbered TM1--TM7 positions and the other adding numbered H8 positions where available. We checked each residue against its full-length sequence and recorded its segment, numbering scheme, generic label and sequence position. Of 72,879 mapped residues, 68,462 belong to TM1--TM7 and 4,417 to H8. H8 is represented in 307 receptors. Unnumbered loops and termini contribute no reference columns. Full-sequence references recover 315 of 316 sequences exactly. The GPCRdb alignment for AGRV1 omits 1,245 unnumbered N-terminal residues. We retain its numbered sites without imputing missing correspondences. \textit{(Section 6.)}
+\par\medskip\textbf{4. Activation state and structural comparisons}\par\nopagebreak
+{\small\itshape AlphaFold model selection is currently indifferent towards receptor activation states. The structural part of this dataset was generated under the impression that any of the receptor AlphaFold models within the same class can be simply superpositioned. Unfortunately, AlphaFoldDB models show an activation state bias where class A models are more often than not in the inactive state, whereas e.g. class B1 receptors are in the active state. If this rule applied to all receptors within a given class, the current setup of the dataset would be acceptable. However, there can be exceptions and authors should either a) confirm that all AlphaFoldDB models within a given class share the same activation state, ergo they can be superpositioned and thus the activation state is removed as a biasing factor; or b) two models (one in each state) should be used for all receptors. The latter was done by GPCRdb in the paper cited as ref 4 in this manuscript. Authors could consider using those models instead of the non-activation state specific AlphaFoldDB models.\par}
+\textbf{Response.} We adopted the paired-model approach for receptors with suitable data. We do not infer activation state from receptor class. Of 625 GPCRdb models, 607 matched the full receptor sequence and covered all mapped TM1--TM7 positions, yielding 302 matched pairs. For example, both OPSR predictions differ from the benchmark at two residues, so we exclude OPSR from paired comparisons.
+
+We screened pairs for an active-minus-inactive increase of at least 0.5~\AA{} in the C$\alpha$ distance between 2x46 and 6x37 in classes A, B and C, or 2x44 and 6x31 in class F. For class A we also required increases in the 3x50--6x34 and 3x50--6x30 distances. Of the 302 pairs, 47 showed small or reversed changes, 11 lacked required sites and 24 belonged to class T2, for which we had no class-specific criterion. This left 220 pairs for exploratory comparisons. The screen assesses geometric consistency with source labels and cannot establish physiological activation.
+
+The 28 state-specific datasets contain 226 receptor pairs across 14 panels, with 452 coordinate files, 452 distance matrices and 452 residue-index files. The screened cohort excludes six distributed pairs (HCAR3, SUCR1, P2RY2, P2RY4, GP132 and GPR68). Comparisons between receptors use shared numbered sites within a panel and state. Comparisons between states match each receptor to itself. \textit{(Sections 4 and 5 and Limitations.)}
+\par\medskip\textbf{5. Data provenance and directory names}\par\nopagebreak
+{\small\itshape In the GitHub repo, why is all data in the GPCRdb folder? Only the reference alignments and receptor names were retrived from that resource. This current structuring of the data is misleading. Authors should rename the GPCRdb folder to Data and can rename the reference\_alignments folder to GPCRdb\_reference\_alignments.\par}
+\textbf{Response.} We renamed the common root \path{Data/} and placed the GPCRdb references in \path{Data/GPCRdb_reference_alignments/}. The repository now separates sequence files, topologies, coordinates, distances, confidence data and precomputed alignments. The suffixes \path{_active} and \path{_inactive} link files belonging to the same condition. Model provenance follows the individual record, since the historical directory name \path{alphafold_pdb/} alone cannot identify the source. \textit{(Repository organization.)}
+\newpage\textbf{\large Reviewer 1 --- Minor issues and questions}
+\par\medskip\textbf{1. Dates of GPCRdb exports}\par\nopagebreak
+{\small\itshape GPCRdb alignments should get a time stamp as they are prone to change.\par}
+\textbf{Response.} The 12 GPCRdb generic-number exports were retrieved on 18 December 2026 between 16:04:29 and 16:09:36 UTC. The interface displayed no release identifier. We retrieved the full-sequence alignments for the Melatonin, Nucleotide, Steroid, Alicarboxylic acid, Retinal and Proton panels on 21 December 2026 (UTC). We could not verify the original download dates for the other nine panels. For these, the files in the versioned Zenodo deposit identify the alignments used. We provide the dates here to distinguish retrieval dates from the publication date of the dataset.
+\par\medskip\textbf{2. DeepTMHMM and GPCRdb topology}\par\nopagebreak
+{\small\itshape line 142 - the topology data could have been extracted from GPCRdb. This would help with Major issue 3 above. Why use DeepTMHMM instead of GPCRdb topology?\par}
+\textbf{Response.} DeepTMHMM supplies a prediction for each residue in the full sequence. GPCRdb generic numbers define the positions used to assess structural correspondence. Keeping these annotations separate allows us to measure their agreement. We replaced the provisional OPSB and OPSR records, bringing sequence-matched DeepTMHMM coverage to all 316 receptors.
+
+The earlier comparison covered 314 receptors. DeepTMHMM classified 71.2\% of the numbered GPCRdb TM residues in that comparison as membrane. In 15 controls with complete helix boundaries from both sources, the median per-receptor Jaccard index was 0.716. We excluded H8 and retained the original denominators to avoid implying that the analysis included the two replacement records. \textit{(Sections 3 and 6.)}
+\par\medskip\textbf{3. CMKLR2 identifier}\par\nopagebreak
+{\small\itshape line 164 - cml2\_human has a typo. In the manuscript it is shown as cm12\_human\par}
+\textbf{Response.} We corrected \texttt{cm12\_human} to \texttt{cml2\_human} (lowercase letter l) and checked the sequence and coordinate links against UniProt P46091. \textit{(Section 4.)}
+\par\medskip\textbf{4. NPY6R model availability}\par\nopagebreak
+{\small\itshape line 164 - there is a v6 AlphaFoldDB model of npy6r\_human (\url{https://alphafold.ebi.ac.uk/entry/AF-Q99463-F1}), however there is no experimental structure available for this receptor which condradicts this line. Can this be clarified?\par}
+\textbf{Response.} We thank the reviewer for catching our error. We had conflated predicted coordinates with experimental evidence. The AlphaFold DB prediction AF-Q99463-F1 matches all 290 residues of our NPY6R sequence and contains a C$\alpha$ atom at every mapped position. We now identify this entry as a prediction and have withdrawn the experimental attribution. \textit{(Section 4.)}
+\par\medskip\textbf{5. Experimental structure selection}\par\nopagebreak
+{\small\itshape line 167 - Why is there a preference for X-ray structures? To exclude cryo-EM? Seems like an unnecessary criterion.\par}
+\textbf{Response.} We removed the preference for X-ray crystallography. We assess X-ray and cryo-EM entries using receptor identity, sequence correspondence, numbered TM coverage, construct differences, state evidence and experimental quality. This permits a suitable cryo-EM structure to be retained on the same basis as a crystallographic structure. \textit{(Section 4.)}
+\newpage
+\par\medskip\textbf{6. Receptor chain assignment}\par\nopagebreak
+{\small\itshape line 173 - Specifying the selection of chain A seems either unnecessary or arbitrary. Single chain AlphaFold models always have chain A as the protein chain. For experimental structures you have to check which chain is the receptor, can be something other than A.\par}
+\textbf{Response.} We assign the receptor chain by sequence correspondence and record the chain identifier after matching. For example, the receptor in PDB 7WUJ is chain E, an active ADGRG4 fragment with partial sequence coverage. We exclude auxiliary chains and unmapped positions from the comparison. Chain A is simply the observed identifier in the single-chain predictions. \textit{(Section 4.)}
+\par\medskip\textbf{7. Precomputed FASTA formatting}\par\nopagebreak
+{\small\itshape The precomputed fasta alignment formatting varies, some have line breaks within the sequence (e.g. mafft), some don't (e.g. caretta). I understand this is the output of these specific tools but I think it should be unified in this dataset, preferably without line breaks as that is more human-readable.\par}
+\textbf{Response.} We standardized the precomputed alignments to one sequence line per record. In the original formatting audit, 78 of 128 files required rewrapping. We preserved all 4,078 headers and aligned sequences, including gaps and record order. We also checked identifier uniqueness and equal row lengths within each alignment.
+
+For the six class A panels listed in our response to major comment 1, the release includes 60 precomputed alignments, 30 sequence-based and 30 structure-based. Section 7 describes the sequence-based and structure-based methods, cites the ten alignment programs and explains how the files are organized by dataset and method. Projecting an alignment onto a state-specific panel preserves the correspondence inferred for the parent panel. It does not constitute a separate run of a structural aligner on that state's coordinates. \textit{(Section 7.)}
+\par\medskip\textbf{8. Purpose and reproducibility of RMSD}\par\nopagebreak
+{\small\itshape I see RMSD files under the Tests folder suggesting that RMSD calculations were done superpositioning structures, however this is not described by the authors. This confirms the necessity for major issue 4 above. Please clarify how RMSD is used for this dataset.\par}
+\textbf{Response.} The files under \path{Tests/} contain diagnostic outputs from Caretta and mTM-align. RMSD summarizes the separation of corresponding atoms after structural superposition. Its value depends on the residue correspondence, the atoms included in the fit and the conformations of the structures. In particular, a common-core RMSD and a pairwise RMSD may cover different residues.
+
+We identify these files as archived diagnostics in Table 2. We do not use their RMSD values to assign activation states, select receptor pairs or define reference columns. The state-specific comparisons instead use GPCRdb labels, the geometric criteria described in our response to major comment 4 and shared numbered positions. \textit{(Table 2 and Sections 4 and 6.)}
+
+\medskip
+We thank the reviewer and the editorial team for helping us clarify which comparisons the data support. We respectfully request reconsideration of the revised manuscript for publication in \textit{Data in Brief}.
+
+Sincerely,
+
+Cristian Zambrano-Vega\\
+Corresponding author, on behalf of Joel Cede\~no-Mu\~noz and Antonio J. Nebro\\
+State Technical University of Quevedo, Ecuador\\
+{czambrano@uteq.edu.ec}
+\end{document}
